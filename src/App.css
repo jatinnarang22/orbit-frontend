@@ -1,10 +1,31 @@
 /* Base Styles */
+:root {
+  --primary-color: #4a6fa5;
+  --primary-hover: #3a5a80;
+  --secondary-color: #6c757d;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --light-bg: #f8f9fa;
+  --border-color: #dee2e6;
+  --text-color: #2c3e50;
+  --text-muted: #6c757d;
+  --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
   margin: 0;
   padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   background-color: #f5f7fa;
-  color: #333;
+  color: var(--text-color);
+  line-height: 1.6;
 }
 
 .app-container {
@@ -13,48 +34,614 @@ body {
   padding: 2rem 1rem;
 }
 
+/* Navbar Styles */
+.navbar {
+  background-color: white;
+  box-shadow: var(--box-shadow);
+  padding: 0.8rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  margin: 0 -1rem;
+  padding: 0.8rem 1rem;
+}
+
+.navbar-brand h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  background: linear-gradient(135deg, #4a6fa5 0%, #3a5a80 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.navbar-search {
+  flex: 1;
+  max-width: 600px;
+  margin: 0 2rem;
+}
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-muted);
+}
+
+.search-container input {
+  width: 100%;
+  padding: 0.5rem 1rem 0.5rem 2.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.search-container input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.user-btn, .logout-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.user-btn:hover, .logout-btn:hover {
+  background-color: var(--light-bg);
+  color: var(--primary-color);
+}
+
+/* Removed duplicate background-clip rule */
+
 h1 {
   text-align: center;
-  color: #2c3e50;
-  margin-bottom: 2rem;
+  margin: 2rem 0;
+  color: var(--text-color);
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.5px;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+
+.modal {
+  background: white;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
   font-weight: 600;
+  color: var(--text-color);
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background-color: var(--light-bg);
+  color: var(--danger-color);
+}
+
+/* Form Styles */
+form {
+  padding: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  margin: 0 -0.5rem;
+}
+
+.form-row .form-group {
+  flex: 1;
+  margin: 0 0.5rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
 }
 
 /* Kanban Board */
 .kanban-board {
   display: flex;
-  gap: 1.5rem;
+  gap: 2rem;
   padding: 1rem;
   overflow-x: auto;
-  min-height: 70vh;
+  min-height: 600px;
+  align-items: flex-start;
+  transition: all 0.3s ease;
+  position: relative;
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  scrollbar-width: thin; /* For Firefox */
+  scrollbar-color: #c7d2fe #f1f5f9; /* For Firefox */
+}
+
+/* For Webkit browsers like Chrome/Safari */
+.kanban-board::-webkit-scrollbar {
+  height: 8px;
+}
+
+.kanban-board::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.kanban-board::-webkit-scrollbar-thumb {
+  background-color: #c7d2fe;
+  border-radius: 4px;
+}
+
+.kanban-board.is-dragging {
+  transform: scale(0.99);
+  opacity: 0.9;
+}
+
+.kanban-board.updating {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.update-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
 }
 
 .kanban-column {
   flex: 1;
   min-width: 300px;
-  background-color: #ebecf0;
-  border-radius: 8px;
+  background-color: #f8fafc;
+  border-radius: 10px;
   padding: 1rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  min-height: 200px;
+  border: 2px solid transparent;
+}
+
+.kanban-column.drag-over {
+  background-color: #f0f7ff;
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.kanban-column.drag-over::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px dashed var(--primary-color);
+  border-radius: 8px;
+  pointer-events: none;
+  animation: pulseBorder 1.5s infinite;
+}
+
+@keyframes pulseBorder {
+  0% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.5; }
+}
+
+/* Style for when dragging over a column */
+.kanban-column.drag-over {
+  background-color: #f0f7ff;
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Add a subtle highlight to the column when dragging over it */
+.kanban-column.drag-over::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px dashed var(--primary-color);
+  border-radius: 8px;
+  pointer-events: none;
+  animation: pulseBorder 1.5s infinite;
+}
+
+@keyframes pulseBorder {
+  0% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.5; }
+}
+
+/* Tasks container inside column */
+.tasks-container {
+  flex: 1;
+  min-height: 100px;
+  transition: background-color 0.2s ease;
+  padding: 0.5rem;
+  border-radius: 6px;
+}
+
+/* Style for when dragging over the tasks container */
+.kanban-column.drag-over .tasks-container {
+  background-color: rgba(199, 210, 254, 0.2);
+}
+
+/* Style for when dragging over a column */
+.kanban-column.drag-over {
+  background-color: #f0f7ff;
+  box-shadow: inset 0 0 0 2px var(--primary-color);
+  transform: translateY(-4px);
+}
+
+/* Add a subtle highlight to the column when dragging over it */
+.kanban-column.drag-over::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px dashed var(--primary-color);
+  border-radius: 8px;
+  pointer-events: none;
+  animation: pulseBorder 1.5s infinite;
+}
+
+/* Add a subtle pulse animation when a column is a drop target */
+.kanban-column.drag-over {
+  background-color: #f0f7ff;
+  box-shadow: 0 0 0 2px var(--primary-color);
+  transform: translateY(-4px);
+}
+
+/* Add a subtle highlight to the column when dragging over it */
+.kanban-column.drag-over::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px dashed var(--primary-color);
+  border-radius: 8px;
+  pointer-events: none;
+  animation: pulseBorder 1.5s infinite;
+}
+
+@keyframes pulseBorder {
+  0% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0.3; }
+}
+
+/* Add a visual indicator when dragging over a column */
+.kanban-column.drag-over {
+  background-color: #f0f7ff;
+  box-shadow: inset 0 0 0 2px var(--primary-color);
+}
+
+.kanban-column::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kanban-column::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.kanban-column::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.kanban-column::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
 }
 
 .kanban-column h2 {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   margin: 0 0 1rem 0;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid #ddd;
-  color: #2c3e50;
+  color: var(--text-color);
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background-color: white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+/* Add a subtle animation when a task is being dragged over a column */
+@keyframes pulse {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+.kanban-column.drag-over h2 {
+  animation: pulse 1.5s infinite;
+  color: var(--primary-color);
+}
+
+.kanban-column h2::after {
+  content: attr(data-count);
+  background-color: var(--light-bg);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-weight: 500;
 }
 
 /* Task Cards */
 .task-card {
   background: white;
-  border-radius: 6px;
-  padding: 1rem;
+  border-radius: 8px;
+  padding: 1.25rem;
   margin-bottom: 1rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: grab;
+  border-left: 4px solid var(--primary-color);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  transform-origin: center;
+  will-change: transform, box-shadow, opacity;
+  touch-action: none; /* Prevent default touch behavior */
+  opacity: 1;
+  transform: none !important; /* Override any transform set by react-beautiful-dnd */
+}
+
+.task-card.being-dragged {
+  z-index: 1000;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transform: rotate(2deg) scale(1.02) !important;
+  opacity: 0.9;
+}
+
+.task-card.dragging {
+  background: #f8f9fa;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+/* Add a subtle lift effect when hovering over a task */
+.task-card:not(.dragging):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Style for when a task is being dragged */
+.task-card.dragging {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  opacity: 0.9;
+  transform: scale(1.02) rotate(2deg) !important;
+}
+
+/* Style for the drag handle (optional) */
+.task-card .drag-handle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  opacity: 0.3;
+  cursor: grab;
+  transition: opacity 0.2s ease;
+}
+
+.task-card:hover .drag-handle {
+  opacity: 0.6;
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+/* Add a subtle lift effect when hovering over a task */
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Style for when a task is being dragged */
+.task-card.dragging {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  transform: scale(1.02) rotate(1deg);
+  opacity: 0.9;
+}
+
+/* Add a subtle pulse effect to the task being dragged */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+}
+
+.task-card:active {
+  cursor: grabbing;
+  animation: pulse 1.5s infinite;
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+.task-card.dragging {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+/* Add a subtle scale effect when dragging */
+.task-card:not(.dragging) {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  cursor: pointer;
 }
 
 .task-card:hover {
@@ -62,19 +649,85 @@ h1 {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+.task-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
 .task-card h3 {
-  margin: 0 0 0.5rem 0;
+  margin: 0;
   font-size: 1rem;
-  color: #2c3e50;
+  font-weight: 600;
+  color: var(--text-color);
+  flex: 1;
 }
 
-.task-card p {
-  margin: 0 0 0.75rem 0;
+.task-description {
+  color: var(--text-muted);
   font-size: 0.9rem;
-  color: #666;
-  line-height: 1.4;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
 }
 
+.task-due-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.due-date-label {
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.priority-tag {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+.priority-high {
+  background-color: #fee2e2;
+  color: #dc2626;
+  box-shadow: 0 1px 2px rgba(220, 38, 38, 0.1);
+}
+
+.priority-high:hover {
+  background-color: #fecaca;
+  transform: translateY(-1px);
+}
+
+.priority-medium {
+  background-color: #fef3c7;
+  color: #d97706;
+  box-shadow: 0 1px 2px rgba(217, 119, 6, 0.1);
+}
+
+.priority-medium:hover {
+  background-color: #fde68a;
+  transform: translateY(-1px);
+}
+
+.priority-low {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  box-shadow: 0 1px 2px rgba(3, 105, 161, 0.1);
+}
+
+.priority-low:hover {
+  background-color: #bae6fd;
+  transform: translateY(-1px);
+}
+
+/* Priority Colors */
 .task-priority {
   display: inline-block;
   padding: 0.2rem 0.5rem;
@@ -105,13 +758,44 @@ h1 {
   text-align: center;
   padding: 2rem;
   font-size: 1.1rem;
-  color: #666;
+  color: var(--text-color);
+  max-width: 600px;
+  margin: 2rem auto;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+}
+
+.error {
+  color: var(--danger-color);
+  border-left: 4px solid var(--danger-color);
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.loading::after {
+  content: '';
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--primary-color);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 .error {
   color: #dc3545;
   background-color: #f8d7da;
-  border-radius: 4px;
   padding: 1rem;
   margin: 1rem auto;
   max-width: 500px;
@@ -122,11 +806,34 @@ h1 {
   .kanban-board {
     flex-direction: column;
   }
-  
   .kanban-column {
-    min-width: 100%;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    margin-bottom: 1.5rem;
+    min-height: auto;
+  }
+  
+  /* Improve touch experience on mobile */
+  .task-card {
+    padding: 1rem;
+    touch-action: pan-y; /* Allow vertical scrolling */
+  }
+  
+  .task-card h3 {
+    font-size: 1rem;
+  }
+  
+  .task-description {
+    font-size: 0.9rem;
+  }
+  
+  /* Make sure the drag handle is easy to grab on mobile */
+  .task-card > * {
+    pointer-events: none; /* Let the card handle all touch events */
   }
 }
+
 .logo.react:hover {
   filter: drop-shadow(0 0 2em #61dafbaa);
 }
